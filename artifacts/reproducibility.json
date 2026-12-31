@@ -1,0 +1,17 @@
+{
+  "method": "Independent second execution on same pinned Python/NumPy/BLAS environment; wall-clock excluded",
+  "checkpoint_hashes_equal": true,
+  "loss_curve_csv_equal": true,
+  "data_manifest_equal": true,
+  "heldout_metrics_equal": true,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "sha256": {
+    "base.npz": "4fb41dd60f2ae938af5e2ea5f9e14121d4d346c8e261b191f2f917a77bcb0f0a",
+    "lora.npz": "d47041dbcd80786006080d80e2e9b9cbe9d54f6e290597cd3c20abfed87143c6",
+    "merged.npz": "461ccb0a6966a412080b47753bff1d1e86ea7f8d3eda495201756081defa088a",
+    "int8.npz": "53f8f8184973c594efe1456e99bf7e7deb1087b791d7f3403d83e0fadc8e7b3d",
+    "loss_curve.csv": "0ad805859abb43783b68427167746776b0aa38f26200345b4c031ad2f1ecdad3",
+    "data_manifest.json": "d316a11fceefab8369e178c72e36566c1f3967c19b4bc4eec0656af28413a7cb"
+  }
+}
