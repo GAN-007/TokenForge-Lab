@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "experiment": "Original synthetic next-byte prediction; CPU NumPy; no pretrained weights",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "config": {
+    "vocab": 259,
+    "context": 32,
+    "width": 32,
+    "hidden": 64
+  },
+  "training": {
+    "seed": 2026,
+    "model_seed": 17,
+    "adapter_seed": 53,
+    "steps": 500,
+    "adapt_steps": 180,
+    "batch": 16,
+    "base_lr": 0.003,
+    "lora_lr": 0.025,
+    "lora_label_weight": 8,
+    "rank": 4,
+    "alpha": 8,
+    "base_seconds": 1.9609359349999522,
+    "adapter_seconds": 0.28459487800000716
+  },
+  "splits": {
+    "base_train": {
+      "records": 384,
+      "sha256": "a3c541c5df0169d6839a07b67050b45f0700a6d685a2cfcda31ae49b35a255ca"
+    },
+    "base_dev": {
+      "records": 64,
+      "sha256": "b517c2a0087daf7d836456f0df14fa8a8dd793cb32866e5e78304d4fefa4431e"
+    },
+    "base_test": {
+      "records": 64,
+      "sha256": "a2c45a131d55cb2eb3b6f0bbcf0be48bb85b65afd854c40b0412f371ea721ebb"
+    },
+    "adapt_train": {
+      "records": 128,
+      "sha256": "2acaa730ad9e9f73a9c7c9da399a37540a13a21cf30f972e21032f0fa4b00502"
+    },
+    "adapt_dev": {
+      "records": 32,
+      "sha256": "30af81ab9566b9d9032d7965b18eafe4d0db7c66b521779fdc9f4247f26bd093"
+    },
+    "adapt_test": {
+      "records": 32,
+      "sha256": "5c1502c1998f4f871c54f6b662910f1eafa1018dc77d29844041982b844b5274"
+    }
+  },
+  "results": {
+    "base_on_base_test": {
+      "nll": 0.5963833983616937,
+      "perplexity": 1.815540824680579,
+      "token_accuracy": 0.8451704545454546,
+      "label_accuracy": 1.0,
+      "label_nll": 0.004484939500581365,
+      "records": 64,
+      "target_tokens": 1408
+    },
+    "base_on_adapt_test": {
+      "nll": 1.1986713231277457,
+      "perplexity": 3.3157084895083115,
+      "token_accuracy": 0.7826704545454546,
+      "label_accuracy": 0.0,
+      "label_nll": 12.505552435409255,
+      "records": 32,
+      "target_tokens": 704
+    },
+    "lora_on_adapt_test": {
+      "nll": 0.38322446138198707,
+      "perplexity": 1.4670072795964775,
+      "token_accuracy": 0.8451704545454546,
+      "label_accuracy": 1.0,
+      "label_nll": 3.803050316924029e-05,
+      "records": 32,
+      "target_tokens": 704
+    },
+    "lora_on_base_test": {
+      "nll": 2.887470246890201,
+      "perplexity": 17.947848497559413,
+      "token_accuracy": 0.8011363636363636,
+      "label_accuracy": 0.0,
+      "label_nll": 49.26468734311082,
+      "records": 64,
+      "target_tokens": 1408
+    },
+    "int8_on_adapt_test": {
+      "nll": 0.38307791868072094,
+      "perplexity": 1.4667923161379959,
+      "token_accuracy": 0.8451704545454546,
+      "label_accuracy": 1.0,
+      "label_nll": 3.218125319695499e-05,
+      "records": 32,
+      "target_tokens": 704
+    },
+    "int8_on_base_test": {
+      "nll": 2.8746563420221203,
+      "perplexity": 17.719333684624544,
+      "token_accuracy": 0.8011363636363636,
+      "label_accuracy": 0.0,
+      "label_nll": 49.001028970630145,
+      "records": 64,
+      "target_tokens": 1408
+    }
+  },
+  "parameters": {
+    "base": 26339,
+    "lora": 1164
+  },
+  "weights": {
+    "float32_raw_bytes": 105356,
+    "int8_raw_bytes": 30168,
+    "adapter_raw_bytes": 4656,
+    "base_frozen_sha256": "4fb41dd60f2ae938af5e2ea5f9e14121d4d346c8e261b191f2f917a77bcb0f0a",
+    "merge_max_abs_logit_delta": 0.0
+  },
+  "timing": {
+    "benchmark_batch": 4,
+    "repetitions": 40,
+    "float32_ms_per_batch": 0.2477923750006994,
+    "int8_dequantized_ms_per_batch": 0.3251163250013178,
+    "one_time_dequantization_ms": 0.17035999985637318,
+    "note": "float32 and dequantized int8 both run float32 kernels; not native integer acceleration"
+  },
+  "checkpoints": {
+    "base.npz": {
+      "bytes": 100275,
+      "sha256": "4fb41dd60f2ae938af5e2ea5f9e14121d4d346c8e261b191f2f917a77bcb0f0a"
+    },
+    "lora.npz": {
+      "bytes": 4677,
+      "sha256": "d47041dbcd80786006080d80e2e9b9cbe9d54f6e290597cd3c20abfed87143c6"
+    },
+    "merged.npz": {
+      "bytes": 100993,
+      "sha256": "461ccb0a6966a412080b47753bff1d1e86ea7f8d3eda495201756081defa088a"
+    },
+    "int8.npz": {
+      "bytes": 33226,
+      "sha256": "53f8f8184973c594efe1456e99bf7e7deb1087b791d7f3403d83e0fadc8e7b3d"
+    }
+  }
+}

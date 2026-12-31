@@ -1,0 +1,26 @@
+{
+  "base_train": {
+    "records": 384,
+    "sha256": "a3c541c5df0169d6839a07b67050b45f0700a6d685a2cfcda31ae49b35a255ca"
+  },
+  "base_dev": {
+    "records": 64,
+    "sha256": "b517c2a0087daf7d836456f0df14fa8a8dd793cb32866e5e78304d4fefa4431e"
+  },
+  "base_test": {
+    "records": 64,
+    "sha256": "a2c45a131d55cb2eb3b6f0bbcf0be48bb85b65afd854c40b0412f371ea721ebb"
+  },
+  "adapt_train": {
+    "records": 128,
+    "sha256": "2acaa730ad9e9f73a9c7c9da399a37540a13a21cf30f972e21032f0fa4b00502"
+  },
+  "adapt_dev": {
+    "records": 32,
+    "sha256": "30af81ab9566b9d9032d7965b18eafe4d0db7c66b521779fdc9f4247f26bd093"
+  },
+  "adapt_test": {
+    "records": 32,
+    "sha256": "5c1502c1998f4f871c54f6b662910f1eafa1018dc77d29844041982b844b5274"
+  }
+}
